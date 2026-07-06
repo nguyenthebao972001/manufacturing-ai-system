@@ -179,15 +179,9 @@ class ProductionLogService:
                 "Good quantity + defect quantity must equal produced quantity.",
             )
 
-        for key, value in update_data.items():
-            setattr(
-                production_log,
-                key,
-                value,
-            )
-
         return await self.repository.update(
             production_log,
+            update_data,
         )
 
     async def delete(
