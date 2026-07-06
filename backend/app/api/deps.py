@@ -20,14 +20,25 @@ from app.services.product_service import ProductService
 from app.repositories.production_order_repository import (
     ProductionOrderRepository,
 )
+
 from app.services.production_order_service import (
     ProductionOrderService,
 )
+
 from app.repositories.production_log_repository import (
     ProductionLogRepository,
 )
+
 from app.services.production_log_service import (
     ProductionLogService,
+)
+
+from app.repositories.maintenance_record_repository import (
+    MaintenanceRecordRepository,
+)
+
+from app.services.maintenance_record_service import (
+    MaintenanceRecordService,
 )
 
 
@@ -234,4 +245,30 @@ def get_production_log_service(
         production_order_repository,
         machine_repository,
         operator_repository,
+    )
+
+# ==========================
+# Maintenance Record
+# ==========================
+
+def get_maintenance_record_repository(
+    session: AsyncSession = Depends(
+        get_db_session,
+    ),
+) -> MaintenanceRecordRepository:
+    return MaintenanceRecordRepository(
+        session=session,
+    )
+
+def get_maintenance_record_service(
+    repository: MaintenanceRecordRepository = Depends(
+        get_maintenance_record_repository,
+    ),
+    machine_repository: MachineRepository = Depends(
+        get_machine_repository,
+    ),
+) -> MaintenanceRecordService:
+    return MaintenanceRecordService(
+        repository,
+        machine_repository,
     )

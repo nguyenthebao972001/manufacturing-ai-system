@@ -16,6 +16,10 @@ from app.api.routers.production_log_router import (
     router as production_log_router,
 )
 
+from app.api.routers.maintenance_record_router import (
+    router as maintenance_record_router,
+)
+
 app = FastAPI(
     title="Manufacturing Intelligence Platform",
     version="1.0.0",
@@ -49,6 +53,10 @@ app.include_router(
 
 app.include_router(
     production_log_router,
+)
+
+app.include_router(
+    maintenance_record_router,
 )
 
 

@@ -5,3 +5,6 @@ from app.models.machine import Machine
 from app.models.operator import Operator
 from .production_order import ProductionOrder
 from .production_log import ProductionLog
+from app.models.maintenance_record import (
+    MaintenanceRecord,
+)
