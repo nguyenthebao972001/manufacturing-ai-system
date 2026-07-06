@@ -20,6 +20,7 @@ from app.enums.operator_status import OperatorStatus
 
 if TYPE_CHECKING:
     from app.models.factory import Factory
+    from app.models.production_log import ProductionLog
 
 
 class Operator(BaseModel):
@@ -99,4 +100,10 @@ class Operator(BaseModel):
 
     factory: Mapped["Factory"] = relationship(
         back_populates="operators",
+        lazy="selectin",
+    )
+
+    production_logs: Mapped[list["ProductionLog"]] = relationship(
+        back_populates="operator",
+        lazy="selectin",
     )

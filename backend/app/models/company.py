@@ -30,4 +30,5 @@ class Company(BaseModel):
     )
     factories: Mapped[list["Factory"]] = relationship(
         back_populates="company",
+        lazy="selectin",
     )

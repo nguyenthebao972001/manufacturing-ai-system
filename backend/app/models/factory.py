@@ -52,14 +52,20 @@ class Factory(BaseModel):
     )
     company: Mapped["Company"] = relationship(
         back_populates="factories",
+        lazy="selectin",
     )
+
     products: Mapped[list["Product"]] = relationship(
         back_populates="factory",
+        lazy="selectin",
     )
+
     machines: Mapped[list["Machine"]] = relationship(
         back_populates="factory",
+        lazy="selectin",
     )
 
     operators: Mapped[list["Operator"]] = relationship(
         back_populates="factory",
+        lazy="selectin",
     )

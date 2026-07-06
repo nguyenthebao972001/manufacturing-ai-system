@@ -14,12 +14,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from app.core.config import settings
 from app.core.base import Base
 
-#import app.models  # noqa: F401
-from app.models.company import Company  # noqa: F401
-from app.models.factory import Factory  # noqa: F401
-from app.models.product import Product  # noqa: F401
-from app.models.machine import Machine  # noqa: F401
-from app.models.operator import Operator  # noqa: F401
+import app.models  # noqa: F401
 
 
 

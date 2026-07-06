@@ -4,3 +4,4 @@ from app.models.product import Product
 from app.models.machine import Machine
 from app.models.operator import Operator
 from .production_order import ProductionOrder
+from .production_log import ProductionLog

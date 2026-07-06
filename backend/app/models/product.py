@@ -42,4 +42,5 @@ class Product(BaseModel):
 
     factory: Mapped["Factory"] = relationship(
         back_populates="products",
+        lazy="selectin",
     )

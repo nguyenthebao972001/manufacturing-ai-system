@@ -20,6 +20,7 @@ from app.enums.machine_type import MachineType
 
 if TYPE_CHECKING:
     from app.models.factory import Factory
+    from app.models.production_log import ProductionLog
 
 
 class Machine(BaseModel):
@@ -106,4 +107,10 @@ class Machine(BaseModel):
 
     factory: Mapped["Factory"] = relationship(
         back_populates="machines",
+        lazy="selectin",
+    )
+
+    production_logs: Mapped[list["ProductionLog"]] = relationship(
+        back_populates="machine",
+        lazy="selectin",
     )

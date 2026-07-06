@@ -23,6 +23,12 @@ from app.repositories.production_order_repository import (
 from app.services.production_order_service import (
     ProductionOrderService,
 )
+from app.repositories.production_log_repository import (
+    ProductionLogRepository,
+)
+from app.services.production_log_service import (
+    ProductionLogService,
+)
 
 
 async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
@@ -191,6 +197,41 @@ def get_production_order_service(
     return ProductionOrderService(
         repository,
         product_repository,
+        machine_repository,
+        operator_repository,
+    )
+
+# ==========================
+# Production Log
+# ==========================
+
+def get_production_log_repository(
+    session: AsyncSession = Depends(
+        get_db_session,
+    ),
+) -> ProductionLogRepository:
+    return ProductionLogRepository(
+        session=session,
+    )
+
+
+def get_production_log_service(
+    repository: ProductionLogRepository = Depends(
+        get_production_log_repository,
+    ),
+    production_order_repository: ProductionOrderRepository = Depends(
+        get_production_order_repository,
+    ),
+    machine_repository: MachineRepository = Depends(
+        get_machine_repository,
+    ),
+    operator_repository: OperatorRepository = Depends(
+        get_operator_repository,
+    ),
+) -> ProductionLogService:
+    return ProductionLogService(
+        repository,
+        production_order_repository,
         machine_repository,
         operator_repository,
     )

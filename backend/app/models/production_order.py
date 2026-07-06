@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     from app.models.machine import Machine
     from app.models.operator import Operator
     from app.models.product import Product
+    from app.models.production_log import ProductionLog
 
 
 class ProductionOrder(BaseModel):
@@ -104,8 +105,19 @@ class ProductionOrder(BaseModel):
         nullable=False,
     )
 
-    product: Mapped["Product"] = relationship()
+    product: Mapped["Product"] = relationship(
+        lazy="selectin",
+    )
 
-    machine: Mapped["Machine"] = relationship()
+    machine: Mapped["Machine"] = relationship(
+        lazy="selectin",
+    )
 
-    operator: Mapped["Operator"] = relationship()
+    operator: Mapped["Operator"] = relationship(
+        lazy="selectin",
+    )
+
+    production_logs: Mapped[list["ProductionLog"]] = relationship(
+        back_populates="production_order",
+        lazy="selectin",
+    )
