@@ -1,6 +1,6 @@
 from typing import Generic, Type, TypeVar
 
-from sqlalchemy import delete, func, select, and_
+from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.base import Base
@@ -31,7 +31,9 @@ class BaseRepository(Generic[ModelType]):
 
         return result.scalar_one_or_none()
 
-    async def get_all(self) -> list[ModelType]:
+    async def get_all(
+        self,
+    ) -> list[ModelType]:
 
         result = await self.session.execute(
             select(self.model)
@@ -51,17 +53,30 @@ class BaseRepository(Generic[ModelType]):
         await self.session.refresh(obj)
 
         return obj
+
     async def update(
         self,
         obj: ModelType,
-        ) -> ModelType:
+        update_data: dict,
+    ) -> ModelType:
+
+        for key, value in update_data.items():
+            setattr(
+                obj,
+                key,
+                value,
+            )
+
         await self.session.commit()
+
         await self.session.refresh(obj)
+
         return obj
+
     async def delete(
         self,
         obj: ModelType,
-        ) -> None:
+    ) -> None:
 
         await self.session.delete(obj)
 
@@ -82,7 +97,7 @@ class BaseRepository(Generic[ModelType]):
         result = await self.session.execute(stmt)
 
         return result.scalar_one_or_none() is not None
-    
+
     async def exists_excluding_id(
         self,
         object_id: int,
@@ -104,13 +119,13 @@ class BaseRepository(Generic[ModelType]):
             and_(*conditions),
         )
 
-        result = await self.session.execute(
-            stmt,
-        )
+        result = await self.session.execute(stmt)
 
         return result.scalar_one_or_none() is not None
 
-    async def count(self) -> int:
+    async def count(
+        self,
+    ) -> int:
 
         result = await self.session.execute(
             select(func.count()).select_from(
@@ -119,4 +134,3 @@ class BaseRepository(Generic[ModelType]):
         )
 
         return result.scalar_one()
-    

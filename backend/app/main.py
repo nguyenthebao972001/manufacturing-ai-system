@@ -9,6 +9,9 @@ from app.core.exception_handler import register_exception_handlers
 from app.api.routers.operator_router import (
     router as operator_router,
 )
+from app.api.routers.production_order_router import (
+    router as production_order_router,
+)
 
 app = FastAPI(
     title="Manufacturing Intelligence Platform",
@@ -35,6 +38,10 @@ app.include_router(
 
 app.include_router(
     operator_router,
+)
+
+app.include_router(
+    production_order_router,
 )
 
 

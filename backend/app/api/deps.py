@@ -17,6 +17,13 @@ from app.services.machine_service import MachineService
 from app.services.operator_service import OperatorService
 from app.services.product_service import ProductService
 
+from app.repositories.production_order_repository import (
+    ProductionOrderRepository,
+)
+from app.services.production_order_service import (
+    ProductionOrderService,
+)
+
 
 async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
     async for session in get_db():
@@ -156,4 +163,34 @@ def get_operator_service(
     return OperatorService(
         repository,
         factory_repository,
+    )
+
+def get_production_order_repository(
+    session: AsyncSession = Depends(
+        get_db_session,
+    ),
+) -> ProductionOrderRepository:
+    return ProductionOrderRepository(
+        session=session,
+    )
+
+def get_production_order_service(
+    repository: ProductionOrderRepository = Depends(
+        get_production_order_repository,
+    ),
+    product_repository: ProductRepository = Depends(
+        get_product_repository,
+    ),
+    machine_repository: MachineRepository = Depends(
+        get_machine_repository,
+    ),
+    operator_repository: OperatorRepository = Depends(
+        get_operator_repository,
+    ),
+) -> ProductionOrderService:
+    return ProductionOrderService(
+        repository,
+        product_repository,
+        machine_repository,
+        operator_repository,
     )
