@@ -20,6 +20,10 @@ from app.api.routers.maintenance_record_router import (
     router as maintenance_record_router,
 )
 
+from app.api.routers.machine_sensor_data_router import (
+    router as machine_sensor_data_router,
+)
+
 app = FastAPI(
     title="Manufacturing Intelligence Platform",
     version="1.0.0",
@@ -59,6 +63,9 @@ app.include_router(
     maintenance_record_router,
 )
 
+app.include_router(
+    machine_sensor_data_router,
+)
 
 @app.get("/")
 async def home():

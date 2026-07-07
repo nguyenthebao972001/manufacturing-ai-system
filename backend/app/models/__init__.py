@@ -8,3 +8,6 @@ from .production_log import ProductionLog
 from app.models.maintenance_record import (
     MaintenanceRecord,
 )
+from app.models.machine_sensor_data import (
+    MachineSensorData,
+)

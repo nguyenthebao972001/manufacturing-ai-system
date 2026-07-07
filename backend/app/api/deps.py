@@ -41,6 +41,14 @@ from app.services.maintenance_record_service import (
     MaintenanceRecordService,
 )
 
+from app.repositories.machine_sensor_data_repository import (
+    MachineSensorDataRepository,
+)
+
+from app.services.machine_sensor_data_service import (
+    MachineSensorDataService,
+)
+
 
 async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
     async for session in get_db():
@@ -269,6 +277,28 @@ def get_maintenance_record_service(
     ),
 ) -> MaintenanceRecordService:
     return MaintenanceRecordService(
+        repository,
+        machine_repository,
+    )
+
+def get_machine_sensor_data_repository(
+    session: AsyncSession = Depends(
+        get_db_session,
+    ),
+) -> MachineSensorDataRepository:
+    return MachineSensorDataRepository(
+        session=session,
+    )
+
+def get_machine_sensor_data_service(
+    repository: MachineSensorDataRepository = Depends(
+        get_machine_sensor_data_repository,
+    ),
+    machine_repository: MachineRepository = Depends(
+        get_machine_repository,
+    ),
+) -> MachineSensorDataService:
+    return MachineSensorDataService(
         repository,
         machine_repository,
     )

@@ -24,6 +24,9 @@ if TYPE_CHECKING:
     from app.models.maintenance_record import (
         MaintenanceRecord,
     )
+    from app.models.machine_sensor_data import (
+        MachineSensorData,
+    )
 
 
 class Machine(BaseModel):
@@ -123,4 +126,10 @@ class Machine(BaseModel):
     ] = relationship(
         back_populates="machine",
         lazy="selectin",
+    )
+
+    sensor_data: Mapped[
+        list["MachineSensorData"]
+    ] = relationship(
+        back_populates="machine",
     )
